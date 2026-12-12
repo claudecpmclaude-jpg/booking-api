@@ -60,6 +60,21 @@ curl -X POST localhost:8000/businesses -H "Authorization: Bearer $TOKEN" -H "Con
   -d '{"name":"Clínica Sorriso","opens_at":"08:00","closes_at":"18:00","open_weekdays":"123456"}'
 ```
 
+## Deploy
+
+The repository builds one image (`Dockerfile`) and needs a PostgreSQL database. Any host
+that runs a container works: a VPS with Docker Compose, Render, Fly.io or Railway.
+
+1. Create a PostgreSQL database and copy `.env.example` to the host's environment.
+2. Set `DATABASE_URL` to that database and `JWT_SECRET` to a long random string
+   (`python -c "import secrets; print(secrets.token_urlsafe(48))"`).
+3. Start the container. Tables are created on the first start, and the API listens on
+   port 8000 (`/docs` shows the interactive documentation).
+4. Put it behind HTTPS; most hosts do this for you.
+
+On a VPS the shortest path is `docker compose up -d --build` after editing the
+credentials in `docker-compose.yml`.
+
 ## Tests
 
 ```bash
